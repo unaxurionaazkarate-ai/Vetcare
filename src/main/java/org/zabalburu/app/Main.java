@@ -1,7 +1,8 @@
 package org.zabalburu.app;
 
 import java.time.LocalDate;
-import org.zabalburu.domain.Mascota;
+
+import org.zabalburu.model.Mascota;
 
 public class Main {
     public static void main(String[] args) {

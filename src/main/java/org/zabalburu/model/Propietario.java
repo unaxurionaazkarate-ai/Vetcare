@@ -28,6 +28,13 @@ public class Propietario {
         return telefono;
     }
 
+
+    @Override
+    public String toString() {
+        return "Propietario [DNI=" + DNI + ", nombre=" + nombre 
+        + ", telefono=" + telefono + "]";
+    }
+
     
 
 }
