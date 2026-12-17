@@ -1,4 +1,4 @@
-package org.zabalburu.domain;
+package org.zabalburu.model;
 
 import java.time.LocalDate;
 
@@ -8,8 +8,9 @@ public final class Mascota {
     private final String chip;
     private final String especie;
     private final LocalDate fechaNacimiento;
+    private final EstadoMascota estado;
 
-public Mascota(String nombre, String especie,String chip,LocalDate fechaNacimiento){
+public Mascota(String nombre, String especie,String chip,LocalDate fechaNacimiento, EstadoMascota estado){
     if(nombre == null||nombre.isBlank()){
         throw new IllegalArgumentException("Error, el nombre no puede ser null ni estar vacío");
     }
@@ -31,6 +32,8 @@ public Mascota(String nombre, String especie,String chip,LocalDate fechaNacimien
         throw new IllegalArgumentException("Error, la fecha de nacimiento no puede ser futura");
     }else{
            this.fechaNacimiento = fechaNacimiento;
+    
+        this.estado = estado;
     }
 }
 
@@ -50,10 +53,16 @@ public Mascota(String nombre, String especie,String chip,LocalDate fechaNacimien
         return fechaNacimiento;
     }
 
+    public EstadoMascota getEstado() {
+        return estado;
+    }
+
+
     @Override
     public String toString() {
         return "Mascota [nombre=" + nombre + ", chip=" + chip + ", especie=" + especie + ", fechaNacimiento="
                 + fechaNacimiento + "]";
     }
 
+    
 }
